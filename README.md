@@ -1,6 +1,6 @@
 # Simple CLI tool for tracking and breaking bad habits
 
-## Installation & Usage
+## Installation and Usage
 
 ```bash
 git clone https://github.com # clone the repository
@@ -11,7 +11,7 @@ sudo cp bhb /usr/local/bin/ # move the program to bin
 
 ### Run the tracker
 ```bash
-bhb # launch the interactive menu
+bhb # launch the program
 ```
 
 ### Where is the data stored?

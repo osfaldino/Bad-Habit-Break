@@ -1,0 +1,18 @@
+# Simple CLI tool for tracking and breaking bad habits
+
+## Installation & Usage
+
+```bash
+git clone https://github.com # clone the repository
+cd Bad-Habit-Break
+go build -o bhb . # compile the binary
+sudo cp bhb /usr/local/bin/ # move the program to bin
+```
+
+### Run the tracker
+```bash
+bhb # launch the interactive menu
+```
+
+### Where is the data stored?
+All habits and relapse stats are automatically saved to `habits.json` in your current working directory ;3

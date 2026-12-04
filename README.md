@@ -3,7 +3,7 @@
 ## Installation and Usage
 
 ```bash
-git clone https://github.com # clone the repository
+git clone https://github.com/osfaldino/Bad-Habit-Break.git # clone the repository
 cd Bad-Habit-Break
 go build -o bhb . # compile the binary
 sudo cp bhb /usr/local/bin/ # move the program to bin

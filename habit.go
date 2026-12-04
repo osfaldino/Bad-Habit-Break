@@ -116,15 +116,9 @@ func EditHabit(badHabits *[]BadHabit, reader *bufio.Reader) error {
 	}
 
 	idx := ch - 1
-	newHabit := BadHabit{
-		Name:         name,
-		Description:  description,
-		StartTime:    (*badHabits)[idx].StartTime,
-		LastRelapse:  (*badHabits)[idx].LastRelapse,
-		RelapseCount: (*badHabits)[idx].RelapseCount,
-	}
 
-	(*badHabits)[idx] = newHabit // badHabits brackets cuz () > [] > *
+	(*badHabits)[idx].Name = name // badHabits brackets cuz () > [] > *
+	(*badHabits)[idx].Description = description
 
 	fmt.Println(Green + "Habit updated" + Reset)
 	fmt.Println(Cyan + "-------------" + Reset)
@@ -207,7 +201,13 @@ func ListOfHabits(badHabits *[]BadHabit, reader *bufio.Reader) {
 	}
 
 	for i, habit := range *badHabits {
-		streak := time.Since(habit.StartTime)
+		var streak time.Duration
+		if habit.LastRelapse.IsZero() {
+			streak = time.Since(habit.StartTime)
+		} else {
+			streak = time.Since(habit.LastRelapse)
+		}
+
 		days := int(streak.Hours()) / 24
 		hours := int(streak.Hours()) % 24
 		minutes := int(streak.Minutes()) % 60

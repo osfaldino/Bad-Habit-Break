@@ -15,4 +15,4 @@ bhb # launch the program
 ```
 
 ### Where is the data stored?
-All habits and relapse stats are automatically saved to `habits.json` in your current working directory ;3
+All habits and relapse stats are saved to `habits.json` in your current working directory

@@ -42,17 +42,17 @@ func main() {
 		}
 
 		switch ch {
-		case 1:
-			ListOfHabits(&badHabits, reader)
-		case 2:
-			err = AddHabit(&badHabits, reader)
-		case 3:
-			err = EditHabit(&badHabits, reader)
-		case 4:
-			err = DeleteHabit(&badHabits, reader)
-		case 5:
-			err = Relapse(&badHabits, reader)
-		case 0:
+		case 1: // list
+			ListOfHabits(badHabits, reader)
+		case 2: // add
+			badHabits, err = AddHabit(badHabits, reader)
+		case 3: // edit
+			err = EditHabit(badHabits, reader)
+		case 4: // delete
+			badHabits, err = DeleteHabit(badHabits, reader)
+		case 5: // relapse
+			err = Relapse(badHabits, reader)
+		case 0: // exit
 			fmt.Println(Green + "Bye" + Reset)
 			return
 		default:

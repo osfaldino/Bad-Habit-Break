@@ -28,32 +28,32 @@ func readInt(reader *bufio.Reader) (int, error) {
 	return strconv.Atoi(strings.TrimSpace(input))
 }
 
-func AddHabit(badHabits *[]BadHabit, reader *bufio.Reader) error {
+func AddHabit(badHabits []BadHabit, reader *bufio.Reader) ([]BadHabit, error) {
 	fmt.Println(Cyan + "-------------" + Reset)
 	fmt.Println(Yellow + "Write q to cancel" + Reset)
 	fmt.Print("\nName of habit: ")
 
 	name, err := reader.ReadString('\n')
 	if err != nil {
-		return err
+		return badHabits, err
 	}
 	name = strings.TrimSpace(name)
 	if name == "q" {
 		fmt.Println(Yellow + "Canceled" + Reset)
 		fmt.Println(Cyan + "-------------" + Reset)
-		return nil
+		return badHabits, nil
 	}
 
 	fmt.Print("Habit's description: ")
 	description, err := reader.ReadString('\n')
 	if err != nil {
-		return err
+		return badHabits, err
 	}
 	description = strings.TrimSpace(description)
 	if description == "q" {
 		fmt.Println(Yellow + "Canceled" + Reset)
 		fmt.Println(Cyan + "-------------" + Reset)
-		return nil
+		return badHabits, nil
 	}
 
 	habit := BadHabit{
@@ -62,14 +62,14 @@ func AddHabit(badHabits *[]BadHabit, reader *bufio.Reader) error {
 		StartTime:   time.Now().UTC(),
 	}
 
-	*badHabits = append(*badHabits, habit)
+	badHabits = append(badHabits, habit)
 	fmt.Println(Green + "Habit added" + Reset)
 	fmt.Println(Cyan + "-------------" + Reset)
-	return SaveHabits(*badHabits)
+	return badHabits, SaveHabits(badHabits)
 }
 
-func EditHabit(badHabits *[]BadHabit, reader *bufio.Reader) error {
-	if len(*badHabits) == 0 {
+func EditHabit(badHabits []BadHabit, reader *bufio.Reader) error {
+	if len(badHabits) == 0 {
 		fmt.Println(Yellow + "No habits to edit" + Reset)
 		fmt.Println(Cyan + "-------------" + Reset)
 		return nil
@@ -83,7 +83,7 @@ func EditHabit(badHabits *[]BadHabit, reader *bufio.Reader) error {
 		return nil
 	}
 
-	if ch < 1 || ch > len(*badHabits) {
+	if ch < 1 || ch > len(badHabits) {
 		fmt.Println(Red + "Number out of range" + Reset)
 		fmt.Println(Cyan + "-------------" + Reset)
 		return nil
@@ -117,19 +117,19 @@ func EditHabit(badHabits *[]BadHabit, reader *bufio.Reader) error {
 
 	idx := ch - 1
 
-	(*badHabits)[idx].Name = name // badHabits brackets cuz () > [] > *
-	(*badHabits)[idx].Description = description
+	badHabits[idx].Name = name
+	badHabits[idx].Description = description
 
 	fmt.Println(Green + "Habit updated" + Reset)
 	fmt.Println(Cyan + "-------------" + Reset)
-	return SaveHabits(*badHabits)
+	return SaveHabits(badHabits)
 }
 
-func DeleteHabit(badHabits *[]BadHabit, reader *bufio.Reader) error {
-	if len(*badHabits) == 0 {
+func DeleteHabit(badHabits []BadHabit, reader *bufio.Reader) ([]BadHabit, error) {
+	if len(badHabits) == 0 {
 		fmt.Println(Yellow + "No habits to delete" + Reset)
 		fmt.Println(Cyan + "-------------" + Reset)
-		return nil
+		return badHabits, nil
 	}
 	fmt.Println(Yellow + "Write 0 to cancel" + Reset)
 
@@ -138,31 +138,31 @@ func DeleteHabit(badHabits *[]BadHabit, reader *bufio.Reader) error {
 	if err != nil {
 		fmt.Println(Red + "Invalid number" + Reset)
 		fmt.Println(Cyan + "-------------" + Reset)
-		return nil
+		return badHabits, nil
 	}
 
 	if ch == 0 {
 		fmt.Println(Yellow + "Canceled" + Reset)
 		fmt.Println(Cyan + "-------------" + Reset)
-		return nil
+		return badHabits, nil
 	}
 
-	if ch < 1 || ch > len(*badHabits) {
+	if ch < 1 || ch > len(badHabits) {
 		fmt.Println(Red + "Number out of range" + Reset)
 		fmt.Println(Cyan + "-------------" + Reset)
-		return nil
+		return badHabits, nil
 	}
 
 	idx := ch - 1
-	*badHabits = append((*badHabits)[:idx], (*badHabits)[idx+1:]...)
+	badHabits = append(badHabits[:idx], badHabits[idx+1:]...)
 
 	fmt.Println(Green + "Habit deleted" + Reset)
 	fmt.Println(Cyan + "-------------" + Reset)
-	return SaveHabits(*badHabits)
+	return badHabits, SaveHabits(badHabits)
 }
 
-func Relapse(badHabits *[]BadHabit, reader *bufio.Reader) error {
-	if len(*badHabits) == 0 {
+func Relapse(badHabits []BadHabit, reader *bufio.Reader) error {
+	if len(badHabits) == 0 {
 		fmt.Println(Yellow + "No habits to relapse" + Reset)
 		fmt.Println(Cyan + "-------------" + Reset)
 		return nil
@@ -176,7 +176,7 @@ func Relapse(badHabits *[]BadHabit, reader *bufio.Reader) error {
 		return nil
 	}
 
-	if ch < 1 || ch > len(*badHabits) {
+	if ch < 1 || ch > len(badHabits) {
 		fmt.Println(Red + "Number out of range" + Reset)
 		fmt.Println(Cyan + "-------------" + Reset)
 		return nil
@@ -185,22 +185,22 @@ func Relapse(badHabits *[]BadHabit, reader *bufio.Reader) error {
 	idx := ch - 1
 	now := time.Now().UTC()
 
-	(*badHabits)[idx].RelapseCount++
-	(*badHabits)[idx].LastRelapse = now
+	badHabits[idx].RelapseCount++
+	badHabits[idx].LastRelapse = now
 
 	fmt.Println(Purple + "Relapse recorded" + Reset)
 	fmt.Println(Cyan + "-------------" + Reset)
-	return SaveHabits(*badHabits)
+	return SaveHabits(badHabits)
 }
 
-func ListOfHabits(badHabits *[]BadHabit, reader *bufio.Reader) {
-	if len(*badHabits) == 0 {
+func ListOfHabits(badHabits []BadHabit, reader *bufio.Reader) {
+	if len(badHabits) == 0 {
 		fmt.Println(Yellow + "No habits tracked yet" + Reset)
 		fmt.Println(Cyan + "-------------" + Reset)
 		return
 	}
 
-	for i, habit := range *badHabits {
+	for i, habit := range badHabits {
 		var streak time.Duration
 		if habit.LastRelapse.IsZero() {
 			streak = time.Since(habit.StartTime)

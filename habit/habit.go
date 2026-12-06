@@ -1,4 +1,4 @@
-package main
+package habit
 
 import (
 	"encoding/json"

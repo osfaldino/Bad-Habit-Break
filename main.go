@@ -11,17 +11,36 @@ import (
 func main() {
 	c, err := habit.NewController("habits.json")
 	if err != nil {
-		fmt.Printf("%sError:%s %s", color.Red, err, color.Reset)
+		fmt.Printf("%sError:%s %s\n", color.Red, err, color.Reset)
 		return
 	}
-
 	reader := bufio.NewReader(os.Stdin)
+	args := os.Args[1:]
+	if len(args) > 0 {
+		for _, arg := range args {
+			switch arg {
+			case "list":
+				handleList(c, reader)
+			case "add":
+				handleAdd(c, reader)
+			case "edit":
+				handleEdit(c, reader)
+			case "delete":
+				handleDelete(c, reader)
+			case "relapse":
+				handleRelapse(c, reader)
+			default:
+				fmt.Printf("%sUnknown command:%s %s\n", color.Red, color.Reset, arg)
+			}
+		}
+		return
+	}
 
 	for {
 		printMenu()
 		ch, err := readInt(reader)
 		if err != nil {
-			fmt.Printf("%sError:%s %s", color.Red, err, color.Reset)
+			fmt.Printf("%sError:%s %s\n", color.Red, err, color.Reset)
 			continue
 		}
 
